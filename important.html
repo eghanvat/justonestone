@@ -40,11 +40,12 @@ function goBack() {
     }
   } catch (e) {
     // Fallback if storage is inaccessible
+      gooBack();
   }
 
   window.location.href = "https://google.com";
 }
-  function goBack() {
+  function gooBack() {
     if (document.referrer !== "") {
       window.history.go(-3);
     } else {
