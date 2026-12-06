@@ -23,6 +23,12 @@
     <button class="btn btn-primary" onClick="goBack();">Back</button>
     <button class="btn btn-secondary" onclick="window.location.href='/conditions.html';">Can Buy</button>
   </div>
+
+    <!-- Hidden banner shown only inside Instagram / Facebook -->
+<div id="in-app-banner" style="display:none; padding:16px; background:#111; color:#fff; text-align:center;">
+  <p id="banner-text"></p>
+  <button id="escape-btn" style="padding:10px 16px; font-weight:bold;">Open in Browser</button>
+</div>
   
   <script> 
       const ua = navigator.userAgent || "";
