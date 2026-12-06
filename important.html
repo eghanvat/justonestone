@@ -19,6 +19,31 @@
   </div>
   
   <script> 
+            // 1. Run on every page load
+try {
+  if (!sessionStorage.getItem("entryHistoryLength")) {
+    sessionStorage.setItem("entryHistoryLength", window.history.length);
+  }
+} catch (e) {
+  // Storage blocked; goBack() will safely use the fallback URL
+}
+
+      // 2. Run on back button click
+function goBack() {
+  try {
+    const entryLength = parseInt(sessionStorage.getItem("entryHistoryLength"), 10);
+    const stepsBack = entryLength - window.history.length;
+
+    if (entryLength && stepsBack < 0) {
+      window.history.go(stepsBack);
+      return;
+    }
+  } catch (e) {
+    // Fallback if storage is inaccessible
+  }
+
+  window.location.href = "https://google.com";
+}
   function goBack() {
     if (document.referrer !== "") {
       window.history.go(-3);
