@@ -28,7 +28,7 @@
 <div id="in-app-banner" style="display:none; padding:16px; background:#111; color:#fff; text-align:center;">
   <p id="banner-text"></p>
   <button id="escape-btn" style="padding:10px 16px; font-weight:bold;">Open in Browser</button>
-  <button id='close' style="padding: 10px 16px; font-weight: normal;"> Close this</button>
+  <button id="close" style="padding: 10px 16px; font-weight: normal;"> Close this</button>
 </div>
   
   <script> 
@@ -36,10 +36,17 @@
   const isInApp = /Instagram|FBAN|FBAV/i.test(ua);
   const isAndroid = /Android/i.test(ua);
 
-  if (isInApp) {
+  const closeBtn = document.getElemntById("close");
     const banner = document.getElementById("in-app-banner");
     const text = document.getElementById("banner-text");
     const btn = document.getElementById("escape-btn");
+      
+  closeBtn.onclick = () {
+      banner.style.display = "none";
+  }
+
+  if (isInApp) {
+
     banner.style.display = "block";
 
     if (isAndroid) {
